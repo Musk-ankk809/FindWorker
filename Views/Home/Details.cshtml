@@ -1,0 +1,27 @@
+﻿@model FindWorkerApp.Models.Worker
+<h1>Worker Profile: @Model.Name</h1>
+<p><b>Job:</b> @Model.Job</p>
+<p><b>Description:</b> @Model.Description</p>
+<hr />
+<h3>Contact Information</h3>
+<p><b>Phone:</b> @Model.ContactInfo.PhoneNumber</p>
+<p><b>Email:</b> @Model.ContactInfo.Email</p>
+<hr />
+<h3>Address</h3>
+<p>@Model.Address.Street</p>
+<p>@Model.Address.City, @Model.Address.State @Model.Address.ZipCode</p>
+@if (User.Identity.IsAuthenticated && User.IsInRole("Client"))
+{
+    <a asp-controller="Booking" asp-action="Book" asp-route-workerId="@Model.Id" class="btn btn-primary">Book Worker</a>
+}
+<a asp-controller="Home" asp-action="Index">Back to Search</a>
+
+
+
+
+@* Check if the logged-in user is the owner or an admin *@
+@if (User.IsInRole("Admin") || (User.Identity.IsAuthenticated && Model.UserId == int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)))
+{
+    <a asp-controller="Worker" asp-action="Edit" asp-route-id="@Model.Id">Edit Profile</a>
+    <a asp-controller="Worker" asp-action="Delete" asp-route-id="@Model.Id">Delete Profile</a>
+}

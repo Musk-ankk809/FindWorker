@@ -1,0 +1,63 @@
+﻿@model IEnumerable<FindWorkerApp.Models.Worker>
+
+<div class="text-center">
+    <h1 class="display-4">Find a Worker</h1>
+    <p class="lead">Search for the right professional for your needs.</p>
+</div>
+
+@* This is the add profile button. It will only show up for workers who are logged in *@
+@if (User.Identity.IsAuthenticated && User.IsInRole("Worker"))
+{
+    <a asp-controller="Worker" asp-action="Create" class="btn btn-primary mb-4">
+        Add Profile
+    </a>
+}
+
+@* Search form and input *@
+<div class="row justify-content-center mb-5">
+    <div class="col-md-8">
+        <form asp-controller="Home" asp-action="Index" method="get">
+            <div class="input-group">
+                <input type="text" name="searchTerm" value="@ViewBag.SearchTerm" class="form-control" placeholder="Search by name, job, city, or state" />
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<hr />
+
+@* Card-based layout for workers *@
+@if (Model.Any())
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var worker in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">@worker.Name</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">@worker.Job</h6>
+                        <p class="card-text">@worker.Description</p>
+                    </div>
+                    <div class="card-footer d-flex justify-content-between align-items-center">
+                        <a asp-controller="Home" asp-action="Details" asp-route-id="@worker.Id" class="btn btn-sm btn-outline-secondary">View Details</a>
+
+                        @* Conditionally show links based on ownership/role *@
+                        @if (User.IsInRole("Admin") || (User.Identity.IsAuthenticated && worker.UserId == int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)))
+                        {
+                            <div>
+                                <a asp-controller="Worker" asp-action="Edit" asp-route-id="@worker.Id" class="btn btn-sm btn-warning">Edit</a>
+                                <a asp-controller="Worker" asp-action="Delete" asp-route-id="@worker.Id" class="btn btn-sm btn-danger">Delete</a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p class="text-center mt-5">No workers found matching your search.</p>
+}

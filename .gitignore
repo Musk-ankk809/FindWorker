@@ -1,0 +1,13 @@
+# Visual Studio files and folders to ignore
+.vs/
+*.suo
+*.user
+*.userosf
+*.sln.docstates
+*.nupkg
+
+# Binaries and object files
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/

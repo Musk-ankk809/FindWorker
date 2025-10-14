@@ -1,0 +1,22 @@
+﻿@model FindWorkerApp.ViewModels.BookWorkerViewModel
+
+<h1>Book Worker: @Model.WorkerName</h1>
+
+<form asp-controller="Booking" asp-action="Book" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="WorkerId" />
+    <input type="hidden" asp-for="WorkerName" />
+
+    <h3>Booking Details</h3>
+    <div><label asp-for="Date"></label><input asp-for="Date" /></div>
+    <div><label asp-for="DurationInHours"></label><input asp-for="DurationInHours" /></div>
+
+    <h3>Job Address</h3>
+    <div><label asp-for="Street"></label><input asp-for="Street" /></div>
+    <div><label asp-for="City"></label><input asp-for="City" /></div>
+    <div><label asp-for="State"></label><input asp-for="State" /></div>
+    <div><label asp-for="ZipCode"></label><input asp-for="ZipCode" /></div>
+
+    <button type="submit">Send Booking Request</button>
+</form>
